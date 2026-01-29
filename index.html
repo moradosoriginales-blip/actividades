@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Actividades - Partido Morado</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --morado-vibrante: #6B2D8C;
+            --morado-profundo: #5B1E7F;
+            --morado-claro: #E8D5F2;
+            --naranja-energetico: #FF6B35;
+            --blanco: #FFFFFF;
+            --gris-oscuro: #2D2D2D;
+            --gris-claro: #F5F5F5;
+            --gris-borde: #E0E0E0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--blanco);
+            color: var(--gris-oscuro);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-weight: 700;
+        }
+
+        /* ============================================
+           LOGIN SCREEN
+           ============================================ */
+
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--morado-vibrante) 0%, var(--morado-profundo) 100%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 9999;
+        }
+
+        .login-container.hidden {
+            display: none;
+        }
+
+        .login-box {
+            background: var(--blanco);
+            padding: 3rem;
+            border-radius: 1rem;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            max-width: 400px;
+            width: 90%;
+            animation: slideUp 0.5s ease;
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-logo h1 {
+            font-size: 2rem;
+            color: var(--morado-vibrante);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-logo p {
+            color: #999;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--gris-oscuro);
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--gris-borde);
+            border-radius: 0.5rem;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--morado-vibrante);
+            box-shadow: 0 0 0 3px rgba(107, 45, 140, 0.1);
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, var(--morado-vibrante) 0%, var(--morado-profundo) 100%);
+            color: var(--blanco);
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(107, 45, 140, 0.3);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        .login-error {
+            color: #DC3545;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            background-color: rgba(220, 53, 69, 0.1);
+            border: 1px solid #DC3545;
+            border-radius: 0.4rem;
+            display: none;
+        }
+
+        .login-error.show {
+            display: block;
+        }
+
+        /* ============================================
+           MAIN LAYOUT
+           ============================================ */
+
+        .main-container {
+            display: flex;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        .main-container.hidden {
+            display: none;
+        }
+
+        /* ============================================
+           HEADER
+           ============================================ */
+
+        .header {
+            background: linear-gradient(135deg, var(--morado-vibrante) 0%, var(--morado-profundo) 100%);
+            color: var(--blanco);
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(107, 45, 140, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            transform: translate(100px, -100px);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .logo-section h1 {
+            font-size: 2rem;
+            margin: 0;
+            color: var(--blanco);
+            letter-spacing: 1px;
+        }
+
+        .logo-section p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0.25rem 0 0 0;
+        }
+
+        .user-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .user-info .role {
+            font-weight: 600;
+            color: var(--naranja-energetico);
+        }
+
+        .header-right {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background-color: var(--naranja-energetico);
+            color: var(--blanco);
+        }
+
+        .btn-primary:hover {
+            background-color: #E55A2B;
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: var(--blanco);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-danger {
+            background-color: #DC3545;
+            color: var(--blanco);
+        }
+
+        .btn-danger:hover {
+            background-color: #C82333;
+        }
+
+        /* ============================================
+           MAIN CONTENT
+           ============================================ */
+
+        .content {
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 2rem;
+        }
+
+        /* ============================================
+           FILTER SECTION
+           ============================================ */
+
+        .filter-section {
+            background: var(--gris-claro);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: var(--gris-oscuro);
+            white-space: nowrap;
+        }
+
+        .filter-group input[type="date"] {
+            padding: 0.5rem;
+            border: 1px solid var(--gris-borde);
+            border-radius: 0.4rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .filter-group input[type="date"]:focus {
+            outline: none;
+            border-color: var(--morado-vibrante);
+            box-shadow: 0 0 0 3px rgba(107, 45, 140, 0.1);
+        }
+
+        .filter-info {
+            margin-left: auto;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* ============================================
+           ACTIVITIES SECTION
+           ============================================ */
+
+        .activities-section {
+            margin-bottom: 3rem;
+        }
+
+        .date-header {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--morado-vibrante);
+        }
+
+        .date-title {
+            font-size: 1.5rem;
+            color: var(--morado-vibrante);
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--gris-oscuro);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--morado-claro);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .empty-state h2 {
+            font-size: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .empty-state p {
+            font-size: 1rem;
+            color: #999;
+        }
+
+        /* ============================================
+           ACTIVITY CARD
+           ============================================ */
+
+        .activity-card {
+            background: var(--blanco);
+            border-radius: 0.75rem;
+            box-shadow: 0 2px 8px rgba(107, 45, 140, 0.08);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--morado-vibrante);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(107, 45, 140, 0.15);
+            border-left-color: var(--naranja-energetico);
+        }
+
+        .card-header {
+            padding: 1.25rem;
+            background: linear-gradient(135deg, rgba(107, 45, 140, 0.05) 0%, rgba(232, 213, 242, 0.3) 100%);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .activity-name {
+            font-size: 1.15rem;
+            margin: 0;
+            color: var(--morado-vibrante);
+            font-weight: 700;
+            flex: 1;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-icon {
+            background: none;
+            border: none;
+            padding: 0.5rem;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s ease;
+            border-radius: 0.4rem;
+            color: var(--morado-vibrante);
+        }
+
+        .btn-icon:hover {
+            background-color: var(--morado-claro);
+            color: var(--morado-profundo);
+        }
+
+        .btn-icon.delete:hover {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: #DC3545;
+        }
+
+        .card-body {
+            padding: 1.25rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .activity-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .activity-detail i {
+            color: var(--naranja-energetico);
+            font-size: 1.1rem;
+            min-width: 20px;
+            margin-top: 0.2rem;
+        }
+
+        .activity-time {
+            font-weight: 600;
+            color: var(--gris-oscuro);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .activity-location {
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .activity-description {
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--gris-borde);
+        }
+
+        .activity-description p {
+            margin: 0;
+            color: #666;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        /* ============================================
+           MODAL
+           ============================================ */
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--blanco);
+            border-radius: 0.75rem;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--morado-vibrante) 0%, var(--morado-profundo) 100%);
+            color: var(--blanco);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--blanco);
+            padding: 0;
+            transition: color 0.2s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--naranja-energetico);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            color: var(--gris-oscuro);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid var(--gris-borde);
+            border-radius: 0.4rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--morado-vibrante);
+            box-shadow: 0 0 0 3px rgba(107, 45, 140, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            border-top: 1px solid var(--gris-borde);
+        }
+
+        .btn-cancel {
+            background-color: var(--gris-claro);
+            color: var(--gris-oscuro);
+            border: 1px solid var(--gris-borde);
+        }
+
+        .btn-cancel:hover {
+            background-color: #E8E8E8;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--morado-vibrante) 0%, var(--morado-profundo) 100%);
+            color: var(--blanco);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(107, 45, 140, 0.3);
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-left {
+                width: 100%;
+            }
+
+            .header-right {
+                width: 100%;
+            }
+
+            .btn-primary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .content {
+                padding: 1rem;
+            }
+
+            .filter-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .filter-info {
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
+
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+            }
+
+            .logo-section h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-box {
+                padding: 2rem;
+            }
+
+            .logo-section h1 {
+                font-size: 1.3rem;
+            }
+
+            .user-info {
+                font-size: 0.8rem;
+            }
+
+            .btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .date-title {
+                font-size: 1.2rem;
+            }
+
+            .activity-card {
+                border-left-width: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Iniciar Sesión - Administrador</h2>
+                <button type="button" class="modal-close" id="loginCloseBtn">
+                    <i class="bi bi-x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Usuario</label>
+                        <input type="text" id="username" placeholder="Ingresa tu usuario" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" placeholder="Ingresa tu contraseña" required>
+                    </div>
+                    <div id="loginError" class="login-error"></div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-cancel" id="loginCancelBtn">Cancelar</button>
+                        <button type="submit" class="btn btn-submit">Iniciar Sesión</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div id="mainContainer" class="main-container">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo-section">
+                        <h1>PARTIDO MORADO</h1>
+                        <p>Portal de Actividades de Campaña</p>
+                    </div>
+                    <div id="userInfo" class="user-info" style="display: none;">
+                        Usuario: <span id="currentUser"></span> | Rol: <span class="role" id="currentRole"></span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button id="newActivityBtn" class="btn btn-primary" style="display: none;">
+                        <i class="bi bi-plus-lg"></i> Nueva Actividad
+                    </button>
+                    <button id="loginBtn" class="btn btn-secondary">
+                        <i class="bi bi-box-arrow-in-right"></i> Administrador
+                    </button>
+                    <button id="logoutBtn" class="btn btn-secondary" style="display: none;">
+                        <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTENT -->
+        <div class="content">
+            <!-- FILTER SECTION -->
+            <div class="filter-section">
+                <div class="filter-group">
+                    <label for="dateFilter">Filtrar por fecha:</label>
+                    <input type="date" id="dateFilter">
+                </div>
+                <div class="filter-info">
+                    Rango: 30/01/2026 - 12/04/2026
+                </div>
+            </div>
+
+            <!-- ACTIVITIES CONTAINER -->
+            <div id="activitiesContainer"></div>
+        </div>
+    </div>
+
+    <!-- MODAL CRUD -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Nueva Actividad</h2>
+                <button type="button" class="modal-close" id="modalCloseBtn">
+                    <i class="bi bi-x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="activityForm">
+                    <div class="form-group">
+                        <label for="activityName">Nombre de la Actividad *</label>
+                        <input type="text" id="activityName" placeholder="Ej: Conferencia de prensa" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="activityDate">Fecha *</label>
+                            <input type="date" id="activityDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="activityTime">Hora *</label>
+                            <input type="time" id="activityTime" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activityLocation">Lugar *</label>
+                        <input type="text" id="activityLocation" placeholder="Ej: Aeropuerto Luis Concha Ibérico" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activityDescription">Descripción</label>
+                        <textarea id="activityDescription" rows="3" placeholder="Detalles adicionales sobre la actividad"></textarea>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-cancel" id="modalCancelBtn">Cancelar</button>
+                        <button type="submit" class="btn btn-submit" id="modalSubmitBtn">Crear Actividad</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
